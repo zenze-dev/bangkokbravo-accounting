@@ -296,10 +296,10 @@ function slip(tid,m,kind){const t=D.teachers[tid],c=monthCalc(m,tid),rows=c.rows
    <tr><td colspan="3"><b>รวม</b></td><td class="n"><b>${fm(c.n)}</b></td><td></td><td class="n"><b>${fb(c.inc)}</b></td><td></td><td class="n"><b>${fb(c.pay)}</b></td><td class="n"><b>${fb(c.diff)}</b></td><td></td></tr></tbody></table></div>`}
 function slipBlank(tid){const t=D.teachers[tid],rows=tEnr(tid),N=Math.max(0,22-rows.length)+(rows.length>34?1:3);
   return `<div class="pg">${phd('ใบรับเงินค่าสอน')}<p><b>${esc(t.name)}</b> · ประจำเดือน ....................................</p>
-   <table class="blank${rows.length>26?' tight':''}"><thead><tr><th style="width:30px">ที่</th><th>นักเรียน</th><th>วิชา</th><th>เวลา</th><th class="n">ค่าสอน/ครั้ง</th><th style="width:16%">วันที่สอน</th><th class="n" style="width:9%">ครั้ง</th><th class="n" style="width:13%">จำนวนเงิน</th></tr></thead><tbody>
-   ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(SN(r.studentId))}</td><td>${esc(r.subject)}</td><td>${r.dur}'</td><td class="n">${r.rate==null||r.rate===''?'':fb(r.rate)}</td><td></td><td></td><td></td></tr>`).join('')}
-   ${Array.from({length:N},(_,i)=>`<tr><td>${rows.length+i+1}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}
-   <tr><td colspan="6"><b>รวม</b></td><td></td><td></td></tr><tr><td colspan="6">รายการเพิ่ม/หัก (ค่ารถ ฯลฯ) ...................................................</td><td></td><td></td></tr><tr><td colspan="6"><b>รวมรับสุทธิ</b></td><td></td><td></td></tr></tbody></table>
+   <table class="blank${rows.length>26?' tight':''}"><thead><tr><th style="width:30px">ที่</th><th>นักเรียน</th><th>วิชา</th><th class="n" style="width:8%">เวลา</th><th class="n" style="width:14%">จำนวนครั้ง</th><th class="n" style="width:14%">ค่าสอน/ครั้ง</th><th class="n" style="width:18%">จำนวนเงิน</th></tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(SN(r.studentId))}</td><td>${esc(r.subject)}</td><td class="n">${r.dur}</td><td></td><td class="n">${r.rate==null||r.rate===''?'':fb(r.rate)}</td><td></td></tr>`).join('')}
+   ${Array.from({length:N},(_,i)=>`<tr><td>${rows.length+i+1}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}
+   <tr><td colspan="4"><b>รวม</b></td><td></td><td></td><td></td></tr><tr><td colspan="6">รายการเพิ่ม/หัก (ค่ารถ ฯลฯ) ...................................................</td><td></td></tr><tr><td colspan="6"><b>รวมรับสุทธิ</b></td><td></td></tr></tbody></table>
    <div class="sig"><div>ผู้รับเงิน (${esc(t.name)})</div><div>ผู้จ่ายเงิน</div></div><p style="margin-top:14px">วันที่ ..........................................</p></div>`}
 function doPrint(html,name){if(window.__SYNC&&window.__SYNC.print){window.__SYNC.print(html,name||'พิมพ์');return}$('#print').innerHTML=html;setTimeout(()=>window.print(),50)}
 function plPrint(m){const P=plCalc(m);return `<div class="pg">${phd('สรุปผลประกอบการ')}<p>ประจำเดือน${mname(m)}</p>
